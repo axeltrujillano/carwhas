@@ -1,0 +1,26 @@
+.pagination {
+    gap: .25rem;
+}
+
+.page-link {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: .8125rem;
+    background-color: var(--surface);
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.page-link:hover {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+}
+
+.page-item.disabled .page-link {
+    color: var(--text-muted);
+    background-color: var(--surface);
+}

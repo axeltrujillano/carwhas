@@ -1,0 +1,26 @@
+# Secretos y archivos locales
+.env
+.env.*
+CREDENCIALES*
+build.log
+*.rar
+RESPALDO*/
+
+# Metadatos del editor / Git
+.git/
+.idea/
+.vscode/
+
+# El WAR ya viene compilado en deploy/: no hace falta enviar fuentes ni Maven
+src/
+pom.xml
+mvnw
+mvnw.cmd
+target/
+
+# Documentación y scripts que no entran en la imagen
+docs/
+*.md
+database/legacy/
+deploy-server.sh
+docker-compose*.yml

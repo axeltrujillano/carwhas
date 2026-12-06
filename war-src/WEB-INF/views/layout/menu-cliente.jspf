@@ -1,0 +1,178 @@
+<%-- Sidebar + topbar del área de cliente. Se incluye justo después de head.jspf,
+     después de definir <c:set var="activo" .../>. Copia la estructura de menu.jspf
+     (.app-shell > .sidebar + .main-wrapper > (.topbar + main.contenido > .page-content))
+     pero SOLO contiene rutas del cliente. scripts.jspf cierra los contenedores abiertos. --%>
+<c:set var="sinLeer" value="${empty notificacionesSinLeer ? 0 : notificacionesSinLeer}" />
+<div class="app-shell">
+    <div class="offcanvas-lg offcanvas-start sidebar border-end" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header d-lg-none">
+            <h5 class="offcanvas-title">Menú</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
+        </div>
+
+        <%-- Espaciador que conserva la altura de la topbar (antes la ocupaba el logo del sidebar). --%>
+        <div class="sidebar-top-spacer d-none d-lg-block"></div>
+
+        <div class="flex-grow-1 overflow-auto" data-simplebar>
+            <span class="sidebar-seccion">Mi cuenta</span>
+            <ul class="nav flex-column p-2">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'mi-panel' ? 'active' : ''}" href="${ctx}/mi-panel" title="Mi panel">
+                        <i class="fa-solid fa-house"></i><span>Mi panel</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'vehiculos' ? 'active' : ''}" href="${ctx}/cliente/vehiculos" title="Mis vehículos">
+                        <i class="fa-solid fa-car-side"></i><span>Mis vehículos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'reservas' ? 'active' : ''}" href="${ctx}/cliente/reservas" title="Mis reservas">
+                        <i class="fa-solid fa-calendar-check"></i><span>Mis reservas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'notificaciones' ? 'active' : ''}" href="${ctx}/cliente/notificaciones" title="Notificaciones">
+                        <i class="fa-solid fa-bell"></i><span>Notificaciones</span>
+                        <c:if test="${sinLeer > 0}">
+                            <span class="badge rounded-pill bg-danger ms-auto" aria-label="${sinLeer} notificaciones sin leer">${sinLeer}</span>
+                        </c:if>
+                    </a>
+                </li>
+            </ul>
+
+            <span class="sidebar-seccion">Datos personales</span>
+            <ul class="nav flex-column p-2">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'perfil' ? 'active' : ''}" href="${ctx}/cliente/perfil" title="Mi perfil">
+                        <i class="fa-solid fa-id-card"></i><span>Mi perfil</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <form method="post" action="${ctx}/logout">
+                <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                <button class="btn btn-outline-danger btn-sm d-flex align-items-center" type="submit" title="Cerrar sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>Cerrar sesión</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="navbar topbar border-bottom px-3">
+            <button class="btn btn-light d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
+
+            <button type="button" class="topbar-icon-btn d-none d-lg-inline-flex" id="btnSidebar" title="Contraer/expandir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <%-- Marca junto a la barra de navegación (pedido del usuario). --%>
+            <c:set var="brandCls" value="topbar-brand" />
+            <c:set var="brandHref" value="${ctx}/mi-panel" />
+            <%@ include file="/WEB-INF/views/layout/logo.jspf" %>
+
+            <div class="d-flex align-items-center gap-1 ms-auto">
+                <button type="button" class="topbar-icon-btn d-none d-md-inline-flex" id="btnPantallaCompleta" title="Pantalla completa">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+                <button type="button" class="topbar-icon-btn" id="btnTema" title="Cambiar tema">
+                    <i class="fa-solid fa-moon"></i>
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+                <a href="${ctx}/cliente/notificaciones" class="topbar-icon-btn position-relative text-decoration-none" title="Notificaciones" aria-label="Notificaciones, ${sinLeer} sin leer">
+                    <i class="fa-solid fa-bell"></i>
+                    <c:if test="${sinLeer > 0}">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">${sinLeer}</span>
+                    </c:if>
+                </a>
+
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.usuario.foto}">
+                                <img src="${ctx}/archivos?nombre=${fn:escapeXml(sessionScope.usuario.foto)}"
+                                     class="rounded-circle me-2 object-fit-cover" width="32" height="32" alt="Foto de perfil"
+                                     onerror="this.onerror=null;this.src='${ctx}/assets/images/users/avatar-1.jpg';">
+                            </c:when>
+                            <c:otherwise>
+                                <span class="rounded-circle me-2 d-inline-flex align-items-center justify-content-center bg-primary text-white" style="width:32px;height:32px;">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                            </c:otherwise>
+                        </c:choose>
+                        <span class="d-none d-sm-inline text-start lh-sm">
+                            <span class="d-block">
+                                <c:choose>
+                                    <c:when test="${not empty cliente}">
+                                        <c:out value="${cliente.nombreCompleto}" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        <c:out value="${sessionScope.usuario.nombreCompleto}" />
+                                    </c:otherwise>
+                                </c:choose>
+                            </span>
+                            <span class="d-block text-muted small">Cliente</span>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="${ctx}/cliente/perfil"><i class="fa-solid fa-id-card me-2"></i>Mi perfil</a></li>
+                        <li><a class="dropdown-item" href="${ctx}/cliente/notificaciones"><i class="fa-solid fa-bell me-2"></i>Notificaciones</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="post" action="${ctx}/logout">
+                                <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                                <button class="dropdown-item text-danger" type="submit">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i>Salir
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <script>
+            // Comportamiento visual de la topbar (tema, pantalla completa y colapso del
+            // sidebar). Igual que en el menú admin: solo localStorage, sin datos del servidor.
+            (function () {
+                var btnTema = document.getElementById("btnTema");
+                if (btnTema) {
+                    btnTema.addEventListener("click", function () {
+                        var oscuro = document.body.classList.toggle("tema-oscuro");
+                        localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
+                    });
+                }
+
+                var btnPantallaCompleta = document.getElementById("btnPantallaCompleta");
+                if (btnPantallaCompleta) {
+                    btnPantallaCompleta.addEventListener("click", function () {
+                        if (!document.fullscreenElement) {
+                            document.documentElement.requestFullscreen();
+                        } else {
+                            document.exitFullscreen();
+                        }
+                    });
+                }
+
+                var btnSidebar = document.getElementById("btnSidebar");
+                if (btnSidebar) {
+                    btnSidebar.addEventListener("click", function () {
+                        document.body.classList.toggle("sidebar-colapsado");
+                        localStorage.setItem("sidebarColapsado", document.body.classList.contains("sidebar-colapsado") ? "1" : "0");
+                        setTimeout(function () {
+                            window.dispatchEvent(new Event("resize"));
+                        }, 250);
+                    });
+                }
+            })();
+        </script>
+
+        <main class="contenido">
+            <div class="page-content">

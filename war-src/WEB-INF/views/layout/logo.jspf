@@ -1,0 +1,38 @@
+<%-- Parcial reutilizable de la marca WashControl: símbolo vectorial propio + texto en HTML.
+     Antes de incluirlo se pueden definir (page scope):
+       brandCls        -> clases extra para el enlace (p. ej. "sidebar-brand" o "brand-publica")
+       brandHref       -> destino del enlace (por defecto ${ctx}/inicio)
+       brandSubtitulo  -> texto opcional bajo "WashControl"
+     Las variables se limpian al final para que cada include sea independiente.
+     Se incluye siempre después de head.jspf, que ya declara page/taglib y define ${ctx}. --%>
+
+<c:if test="${empty ctx}">
+    <c:set var="ctx" value="${pageContext.request.contextPath}" />
+</c:if>
+
+<c:set var="wcMarcaClase" value="${brandCls}" />
+<c:if test="${empty wcMarcaClase}">
+    <c:set var="wcMarcaClase" value="brand-publica" />
+</c:if>
+<c:set var="wcMarcaHref" value="${brandHref}" />
+<c:if test="${empty wcMarcaHref}">
+    <c:set var="wcMarcaHref" value="${ctx}/inicio" />
+</c:if>
+
+<a class="marca ${wcMarcaClase}" href="${wcMarcaHref}" aria-label="WashControl">
+    <span class="marca-logo">
+        <img src="${ctx}/assets/images/brand/logo-mark.svg" alt="" aria-hidden="true">
+    </span>
+    <span class="marca-nombres">
+        <span class="marca-texto">WashControl</span>
+        <c:if test="${not empty brandSubtitulo}">
+            <span class="marca-subtitulo"><c:out value="${brandSubtitulo}" /></span>
+        </c:if>
+    </span>
+</a>
+
+<c:remove var="brandCls" />
+<c:remove var="brandHref" />
+<c:remove var="brandSubtitulo" />
+<c:remove var="wcMarcaClase" />
+<c:remove var="wcMarcaHref" />

@@ -1,0 +1,60 @@
+<%-- Footer + scripts comunes de las páginas públicas. Cierra el contenedor .sitio-publico. --%>
+<footer class="ln-footer">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-12 col-md-4">
+                <c:set var="brandCls" value="brand-publica" />
+                <c:set var="brandHref" value="${ctx}/inicio" />
+                <c:set var="brandSubtitulo" value="Lavado y detailing" />
+                <%@ include file="/WEB-INF/views/layout/logo.jspf" %>
+                <p class="mt-3 mb-0">Gestión profesional de lavado y detailing automotriz.</p>
+            </div>
+            <div class="col-6 col-md-4">
+                <h3>Módulos</h3>
+                <ul>
+                    <li><a href="${ctx}/inicio">Inicio</a></li>
+                    <li><a href="${ctx}/catalogo">Servicios</a></li>
+                    <li><a href="${ctx}/sedes">Sedes</a></li>
+                    <li><a href="${ctx}/reservar">Reservar</a></li>
+                    <li><a href="${ctx}/preguntas">Preguntas</a></li>
+                    <li><a href="${ctx}/contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <h3>Tu cuenta</h3>
+                <ul>
+                    <li><a href="${ctx}/reservar">Reservar ahora</a></li>
+                    <li><a href="${ctx}/login">Ingresar</a></li>
+                    <li><a href="${ctx}/registro">Crear cuenta</a></li>
+                    <li><a href="${ctx}/recuperar">Recuperar contraseña</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="ln-footer-abajo">
+            &copy; <%= java.time.Year.now().getValue() %> WashControl. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+</div>
+
+<c:if test="${not empty sessionScope.flashMsg}">
+    <div id="flash" data-tipo="${sessionScope.flashTipo}" data-msg="${fn:escapeXml(sessionScope.flashMsg)}"></div>
+    <c:remove var="flashMsg" scope="session" />
+    <c:remove var="flashTipo" scope="session" />
+</c:if>
+
+<script src="${ctx}/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="${ctx}/assets/libs/sweetalert2/sweetalert2.all.min.js"></script>
+<script src="${ctx}/assets/js/app.js"></script>
+
+<%@ include file="/WEB-INF/views/layout/chat-ia.jspf" %>
+<script>
+    document.querySelectorAll('[data-ia-open]').forEach(function (boton) {
+        boton.addEventListener('click', function () {
+            var fab = document.getElementById('chat-ia-btn');
+            if (fab) { fab.click(); }
+        });
+    });
+</script>
+</body>
+</html>

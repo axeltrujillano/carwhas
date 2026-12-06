@@ -1,0 +1,182 @@
+/*
+   Sistema de diseño (UI Kit) - tokens visuales globales.
+   Todo el CSS de la plantilla (sidebar, navbar, cards, tablas, botones, etc.)
+   se apoya en estas variables. Cambiar un valor aqui actualiza toda la app.
+
+   Identidad "WashControl": azul tinta + cyan profundo, sobre neutros pizarra.
+   Los tokens --vz-* de Bootstrap (cargado antes en bootstrap.min.css) se
+   redefinen aqui para que TODOS los componentes nativos (botones, enlaces,
+   badges, alertas, paginacion, progress, focus rings) adopten la misma
+   paleta sin tocar su CSS.
+*/
+:root {
+    /* Marca y estados */
+    --primary: #0e7490;
+    --primary-hover: #155e75;
+    --primary-soft: #e2f1f5;
+    --primary-bright: #22d3ee;
+    --secondary: #64748b;
+    --secondary-soft: #eef1f5;
+    --success: #059669;
+    --success-soft: #e6f5ef;
+    --warning: #d97706;
+    --warning-soft: #fdf1de;
+    --danger: #dc2626;
+    --danger-soft: #fcebea;
+    --info: #0284c7;
+    --info-soft: #e5f3fa;
+
+    /* Superficies */
+    --background: #f4f6f9;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+
+    /* Texto */
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    /* Bordes y radios */
+    --border: #e5e9f0;
+    --radius-sm: .5rem;
+    --radius-md: .75rem;
+    --radius-lg: 1rem;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+    --shadow-md: 0 .5rem 1.25rem rgba(15, 23, 42, .07);
+    --shadow-lg: 0 .75rem 2rem rgba(15, 23, 42, .13);
+
+    /* Layout */
+    --sidebar-width: 264px;
+    --sidebar-collapsed-width: 76px;
+    --sidebar-bg: #0b1120;
+    --topbar-height: 64px;
+
+    /* Tipografia: Inter (vendorizada en fonts.css) con la misma pila de respaldo de antes,
+       por si el archivo tarda en cargar o el navegador no soporta @font-face. */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* Movimiento */
+    --transition-fast: .15s ease;
+    --transition: .2s ease;
+
+    /* ------------------------------------------------------------------
+       Overrides de las variables semanticas de Bootstrap (--vz-*).
+       Estan en :root para ganar por cascada a las que trae bootstrap.min.css.
+       Asi .btn-primary, .text-primary, .bg-success, focus rings, badges
+       bg-*, alertas, paginacion, progress, dropdowns y formularios nativos
+       toman la paleta nueva automaticamente.
+       ------------------------------------------------------------------ */
+    --vz-primary: #0e7490;
+    --vz-primary-rgb: 14, 116, 144;
+    --vz-primary-text-emphasis: #164e63;
+    --vz-primary-bg-subtle: #e2f1f5;
+    --vz-primary-border-subtle: #b3d9e4;
+
+    --vz-secondary: #64748b;
+    --vz-secondary-rgb: 100, 116, 139;
+    --vz-secondary-text-emphasis: #3f4c63;
+    --vz-secondary-bg-subtle: #eef1f5;
+    --vz-secondary-border-subtle: #cbd5e1;
+
+    --vz-success: #059669;
+    --vz-success-rgb: 5, 150, 105;
+    --vz-success-text-emphasis: #065f46;
+    --vz-success-bg-subtle: #e6f5ef;
+    --vz-success-border-subtle: #a7dcc8;
+
+    --vz-info: #0284c7;
+    --vz-info-rgb: 2, 132, 199;
+    --vz-info-text-emphasis: #075985;
+    --vz-info-bg-subtle: #e5f3fa;
+    --vz-info-border-subtle: #a9d9f2;
+
+    --vz-warning: #d97706;
+    --vz-warning-rgb: 217, 119, 6;
+    --vz-warning-text-emphasis: #92400e;
+    --vz-warning-bg-subtle: #fdf1de;
+    --vz-warning-border-subtle: #f3d3a3;
+
+    --vz-danger: #dc2626;
+    --vz-danger-rgb: 220, 38, 38;
+    --vz-danger-text-emphasis: #991b1b;
+    --vz-danger-bg-subtle: #fcebea;
+    --vz-danger-border-subtle: #f3c1c1;
+
+    --vz-light: #f4f6f9;
+    --vz-light-rgb: 244, 246, 249;
+    --vz-light-text-emphasis: #94a3b8;
+    --vz-light-bg-subtle: #f8fafc;
+    --vz-light-border-subtle: #e5e9f0;
+
+    --vz-dark: #0f172a;
+    --vz-dark-rgb: 15, 23, 42;
+    --vz-dark-text-emphasis: #1e293b;
+    --vz-dark-bg-subtle: #e5e9f0;
+    --vz-dark-border-subtle: #cbd5e1;
+
+    /* Neutros y superficies de Bootstrap */
+    --vz-body-color: #1e293b;
+    --vz-body-color-rgb: 30, 41, 59;
+    --vz-body-bg: #f4f6f9;
+    --vz-body-bg-rgb: 244, 246, 249;
+    --vz-emphasis-color: #0f172a;
+    --vz-emphasis-color-rgb: 15, 23, 42;
+    --vz-secondary-color: #64748b;
+    --vz-secondary-color-rgb: 100, 116, 139;
+    --vz-secondary-bg: #ffffff;
+    --vz-secondary-bg-rgb: 255, 255, 255;
+    --vz-tertiary-color: rgba(30, 41, 59, .55);
+    --vz-tertiary-color-rgb: 30, 41, 59;
+    --vz-tertiary-bg: #f1f4f8;
+    --vz-tertiary-bg-rgb: 241, 244, 248;
+    --vz-heading-color: #0f172a;
+
+    --vz-link-color: #0e7490;
+    --vz-link-color-rgb: 14, 116, 144;
+    --vz-link-hover-color: #155e75;
+    --vz-link-hover-color-rgb: 21, 94, 117;
+
+    --vz-border-color: #e5e9f0;
+    --vz-border-color-translucent: #cbd5e1;
+
+    --vz-border-radius: .5rem;
+    --vz-border-radius-sm: .375rem;
+    --vz-border-radius-lg: .75rem;
+    --vz-border-radius-xl: 1rem;
+
+    --vz-box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    --vz-box-shadow-sm: 0 .125rem .25rem rgba(15, 23, 42, .06);
+    --vz-box-shadow-lg: 0 .75rem 2rem rgba(15, 23, 42, .13);
+
+    --vz-focus-ring-color: rgba(14, 116, 144, .22);
+
+    --vz-form-valid-color: #059669;
+    --vz-form-valid-border-color: #059669;
+    --vz-form-invalid-color: #dc2626;
+    --vz-form-invalid-border-color: #dc2626;
+}
+
+/* Modo oscuro: se activa agregando la clase "tema-oscuro" al <body> (ver menu.jspf).
+   Redefine las mismas variables de superficie/texto; el resto del kit no cambia. */
+body.tema-oscuro {
+    --background: #0b0f17;
+    --surface: #121826;
+    --surface-hover: #1a2233;
+
+    --text-primary: #e8edf5;
+    --text-secondary: #b9c2d4;
+    --text-muted: #8a94a6;
+
+    --border: #232c40;
+
+    --primary-soft: #123240;
+    --secondary-soft: #1c2334;
+    --success-soft: #12332a;
+    --warning-soft: #3a2d14;
+    --danger-soft: #3d1d1d;
+    --info-soft: #12293a;
+
+    --sidebar-bg: #080c15;
+}

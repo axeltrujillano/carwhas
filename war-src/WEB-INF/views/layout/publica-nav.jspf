@@ -1,0 +1,45 @@
+<%-- Navbar pública de módulos. La página debe definir "paginaActiva" antes de incluirla. --%>
+<c:set var="actInicio" value="${paginaActiva == 'inicio' ? ' activo' : ''}" />
+<c:set var="actCatalogo" value="${paginaActiva == 'catalogo' ? ' activo' : ''}" />
+<c:set var="actSedes" value="${paginaActiva == 'sedes' ? ' activo' : ''}" />
+<c:set var="actReservar" value="${paginaActiva == 'reservar' ? ' activo' : ''}" />
+<c:set var="actPreguntas" value="${paginaActiva == 'preguntas' ? ' activo' : ''}" />
+<c:set var="actContacto" value="${paginaActiva == 'contacto' ? ' activo' : ''}" />
+
+<nav class="navbar navbar-expand-xl ln-nav" aria-label="Navegación principal">
+    <div class="container">
+        <c:set var="brandCls" value="brand-publica ln-brand" />
+        <c:set var="brandHref" value="${ctx}/inicio" />
+        <c:set var="brandSubtitulo" value="Lavado y detailing" />
+        <%@ include file="/WEB-INF/views/layout/logo.jspf" %>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPublica"
+                aria-controls="navPublica" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navPublica">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link${actInicio}" href="${ctx}/inicio">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link${actCatalogo}" href="${ctx}/catalogo">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link${actSedes}" href="${ctx}/sedes">Sedes</a></li>
+                <li class="nav-item"><a class="nav-link${actReservar}" href="${ctx}/reservar">Reservar</a></li>
+                <li class="nav-item"><a class="nav-link${actPreguntas}" href="${ctx}/preguntas">Preguntas</a></li>
+                <li class="nav-item"><a class="nav-link${actContacto}" href="${ctx}/contacto">Contacto</a></li>
+                <li class="nav-item"><button type="button" class="btn ln-ia-chip my-2 my-lg-0" data-ia-open>
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> WashControl AI</button></li>
+                <c:choose>
+                    <c:when test="${empty sessionScope.usuario}">
+                        <li class="nav-item"><a class="btn ln-btn ln-btn-outline my-2 my-lg-0" href="${ctx}/login">
+                            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Ingresar</a></li>
+                        <li class="nav-item"><a class="btn ln-btn ln-btn-primary my-2 my-lg-0" href="${ctx}/reservar">
+                            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservar ahora</a></li>
+                    </c:when>
+                    <c:otherwise>
+                        <li class="nav-item"><a class="btn ln-btn ln-btn-primary my-2 my-lg-0" href="${ctx}/mi-panel">
+                            <i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Mi panel</a></li>
+                    </c:otherwise>
+                </c:choose>
+            </ul>
+        </div>
+    </div>
+</nav>

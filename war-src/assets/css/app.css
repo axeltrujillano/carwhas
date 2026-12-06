@@ -1,0 +1,232 @@
+/*
+   Punto de entrada del UI Kit. Importa, en orden, todas las capas del sistema visual.
+   Es el unico archivo propio que hay que enlazar desde el <head> (ver layout/head.jspf);
+   bootstrap.min.css, fontawesome y simplebar se siguen cargando aparte, antes que este.
+*/
+@import url("variables.css");
+@import url("fonts.css");
+@import url("reset.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("sidebar.css");
+@import url("navbar.css");
+@import url("dashboard.css");
+@import url("dashboard-calendario.css");
+@import url("buttons.css");
+@import url("cards.css");
+@import url("tables.css");
+@import url("datatables.css");
+@import url("forms.css");
+@import url("badges.css");
+@import url("alerts.css");
+@import url("modal.css");
+@import url("dropdown.css");
+@import url("pagination.css");
+@import url("utilities.css");
+@import url("responsive.css");
+@import url("theme.css");
+
+/* Estilos puntuales que no ameritan archivo propio */
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background);
+}
+
+/* Barra de progreso de la navegación sin recarga (ver assets/js/navegacion-spa.js). El JS solo
+   agrega/quita "cargando-pagina"; el crecimiento y el desvanecido son 100% CSS (nada de ancho
+   manejado a mano), así no hay carrera de tiempos que la deje "cortada" a medio crecer. */
+.barra-carga {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary);
+    z-index: 2000;
+    opacity: 0;
+    transition: width .4s ease, opacity .2s ease;
+}
+
+body.cargando-pagina .barra-carga {
+    width: 85%;
+    opacity: 1;
+}
+
+/* Identidad visual WashControl: bloque de marca compartido (layout/logo.jspf).
+   El símbolo va en SVG y el nombre se deja como texto para que se vea nítido. */
+.marca {
+    color: inherit;
+    text-decoration: none;
+}
+
+.marca:hover,
+.marca:focus {
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand-publica {
+    display: inline-flex;
+    align-items: center;
+    gap: .85rem;
+}
+
+.marca-subtitulo {
+    display: block;
+    margin-top: .1rem;
+    color: var(--text-muted);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+/* Franja de marca de las páginas públicas (login, registro, recuperar e inicio).
+   Fondo oscuro para que el mismo símbolo sirva en el sidebar claro/oscuro y en el
+   resto de esas páginas, que ya usan una paleta oscura. */
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 16px 14px;
+    background-color: #0b1120;
+    border-bottom: 1px solid rgba(148, 163, 184, .14);
+    color: #fff;
+}
+
+.auth-brand .marca-logo {
+    width: 46px;
+    height: 46px;
+}
+
+.auth-brand .marca-texto {
+    color: #fff;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: .01em;
+    line-height: 1.1;
+}
+
+.auth-brand .marca-subtitulo {
+    color: #a1a1aa;
+    font-size: .74rem;
+    letter-spacing: .14em;
+}
+
+@media (max-width: 575.98px) {
+    .auth-brand {
+        padding: 14px 12px 12px;
+    }
+
+    .auth-brand .brand-publica {
+        gap: .65rem;
+    }
+
+    .auth-brand .marca-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .auth-brand .marca-texto {
+        font-size: 1.25rem;
+    }
+
+    .auth-brand .marca-subtitulo {
+        font-size: .66rem;
+        letter-spacing: .1em;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Fotografías de usuarios y vehículos
+   ------------------------------------------------------------------ */
+.foto-tabla {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background-color: var(--surface-hover);
+}
+
+.foto-tabla--vehiculo {
+    width: 52px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+}
+
+.foto-campo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: .85rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-hover);
+}
+
+.foto-preview {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background-color: var(--surface);
+    flex: 0 0 auto;
+}
+
+.foto-preview--vehiculo {
+    width: 112px;
+    height: 80px;
+    border-radius: var(--radius-md);
+}
+
+.foto-preview-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 auto;
+    border: 1px dashed var(--border);
+    border-radius: 50%;
+    background-color: var(--surface);
+    color: var(--text-muted);
+    font-size: 1.35rem;
+}
+
+.foto-preview-placeholder--vehiculo {
+    width: 112px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    font-size: 1.7rem;
+}
+
+/* Acciones de las tablas: iconos alineados y con separación uniforme. */
+.acciones-tabla {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .35rem;
+    flex-wrap: wrap;
+}
+
+.acciones-tabla form {
+    display: inline-flex;
+    margin: 0;
+}
+
+@media (max-width: 767.98px) {
+    .foto-campo {
+        align-items: flex-start;
+    }
+
+    .acciones-tabla {
+        justify-content: flex-start;
+    }
+}

@@ -1,0 +1,498 @@
+/* Tarjetas estadisticas del dashboard: icono + numero grande + etiqueta + barra de acento.
+   Variantes de color: card-stat--primary / --success / --warning / --danger / --info */
+.card-stat {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-stat-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.card-stat-valor {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.card-stat-etiqueta {
+    font-size: .8125rem;
+    color: var(--text-muted);
+}
+
+/* Barra de acento decorativa: no representa un porcentaje real, es solo un detalle visual */
+.card-stat-acento {
+    height: 4px;
+    width: 100%;
+    background-color: var(--border);
+}
+
+.card-stat-acento span {
+    display: block;
+    height: 100%;
+    width: 55%;
+    border-radius: 0 4px 4px 0;
+}
+
+.card-stat--primary .card-stat-icono { background: var(--primary-soft); color: var(--primary); }
+.card-stat--success .card-stat-icono { background: var(--success-soft); color: var(--success); }
+.card-stat--warning .card-stat-icono { background: var(--warning-soft); color: var(--warning); }
+.card-stat--danger  .card-stat-icono { background: var(--danger-soft);  color: var(--danger); }
+.card-stat--info    .card-stat-icono { background: var(--info-soft);    color: var(--info); }
+
+.card-stat--primary .card-stat-acento span { background-color: var(--primary); }
+.card-stat--success .card-stat-acento span { background-color: var(--success); }
+.card-stat--warning .card-stat-acento span { background-color: var(--warning); }
+.card-stat--danger  .card-stat-acento span { background-color: var(--danger); }
+.card-stat--info    .card-stat-acento span { background-color: var(--info); }
+
+/* ---------------------------------------------------------------------------
+   Dashboard dinámico: bienvenida, gráfico semanal, dona de estados,
+   agenda del día, ranking de servicios y accesos rápidos.
+   --------------------------------------------------------------------------- */
+
+/* Tarjeta de bienvenida */
+.dashboard-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-lg);
+    color: #fff;
+    background:
+        linear-gradient(100deg, rgba(8, 17, 34, .95) 0%, rgba(11, 62, 78, .92) 52%, rgba(8, 110, 135, .82) 100%),
+        url('../img/generated/dashboard-banner.jpg') center/cover;
+    box-shadow: var(--shadow-md);
+}
+
+.dashboard-hero::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -80px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .07);
+    pointer-events: none;
+}
+
+.dashboard-hero::before {
+    content: "";
+    position: absolute;
+    right: 110px;
+    bottom: -110px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .05);
+    pointer-events: none;
+}
+
+.dashboard-hero-texto {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 320px;
+}
+
+.dashboard-hero-saludo {
+    display: inline-flex;
+    align-items: center;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .78);
+}
+
+.dashboard-hero-titulo {
+    margin: .35rem 0 .2rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 700;
+}
+
+.dashboard-hero-fecha {
+    margin: 0 0 1rem;
+    color: rgba(255, 255, 255, .75);
+    font-size: .875rem;
+}
+
+.dashboard-hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.dashboard-hero .btn-light {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.dashboard-hero .btn-outline-light:hover {
+    color: var(--primary);
+}
+
+.dashboard-hero-datos {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.hero-dato {
+    display: flex;
+    flex-direction: column;
+    min-width: 104px;
+    padding-left: 1.1rem;
+    border-left: 1px solid rgba(255, 255, 255, .22);
+}
+
+.hero-dato:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.hero-dato-valor {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero-dato-etiqueta {
+    font-size: .75rem;
+    color: rgba(255, 255, 255, .72);
+}
+
+/* Gráfico de barras (CSS puro, sin librerías externas) */
+.grafico-barras {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(.35rem, 1.6vw, 1.1rem);
+    height: 240px;
+}
+
+.grafico-columna {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    min-width: 0;
+}
+
+.grafico-valor {
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.grafico-pista {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background:
+        linear-gradient(to top, var(--surface-hover), transparent 65%);
+}
+
+.grafico-barra {
+    width: min(46px, 72%);
+    height: var(--altura, 4%);
+    border-radius: .45rem .45rem .2rem .2rem;
+    background: linear-gradient(180deg, var(--primary) 0%, #38bdf8 100%);
+    box-shadow: 0 2px 6px rgba(14, 116, 144, .28);
+    transform-origin: bottom;
+    animation: crecer-barra .75s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.grafico-columna:hover .grafico-barra {
+    filter: brightness(1.08);
+}
+
+@keyframes crecer-barra {
+    from { height: 0; opacity: .35; }
+    to   { height: var(--altura, 4%); opacity: 1; }
+}
+
+.grafico-etiqueta {
+    font-size: .72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* Dona de estados */
+.donut-contenedor {
+    display: flex;
+    justify-content: center;
+    padding: .25rem 0 1rem;
+}
+
+.donut-reserva {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    animation: aparecer-dona .55s ease both;
+}
+
+.donut-centro {
+    position: absolute;
+    inset: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.donut-total {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+}
+
+.donut-total-etiqueta {
+    margin-top: .15rem;
+    font-size: .68rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+@keyframes aparecer-dona {
+    from { transform: scale(.9); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.donut-leyenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.donut-leyenda li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem 0;
+    font-size: .85rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+.donut-leyenda li:last-child {
+    border-bottom: 0;
+}
+
+.donut-punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.donut-punto--success { background: var(--success); }
+.donut-punto--warning { background: var(--warning); }
+.donut-punto--danger  { background: var(--danger); }
+
+.donut-leyenda-texto {
+    flex: 1;
+    color: var(--text-secondary);
+}
+
+.donut-leyenda-cifra {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Ranking de servicios */
+.servicio-fila {
+    padding: .55rem 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.servicio-fila:first-child { padding-top: 0; }
+.servicio-fila:last-child  { padding-bottom: 0; border-bottom: 0; }
+
+.progress-xs {
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--border);
+}
+
+.progress-xs .progress-bar {
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), #38bdf8);
+    transition: width .6s ease;
+}
+
+/* Agenda del día */
+.agenda-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.agenda-item {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: .8rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    transition: background-color var(--transition-fast);
+}
+
+.agenda-item:last-child { border-bottom: 0; }
+.agenda-item:hover { background-color: var(--surface-hover); }
+
+.agenda-hora {
+    flex-shrink: 0;
+    min-width: 58px;
+    padding: .35rem .5rem;
+    text-align: center;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.agenda-detalle {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.agenda-cliente {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.agenda-servicio {
+    font-size: .8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.agenda-derecha {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .15rem;
+}
+
+.agenda-monto {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Accesos rápidos */
+.accesos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+}
+
+.acceso-rapido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    padding: .9rem .5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: .8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform var(--transition), box-shadow var(--transition),
+                border-color var(--transition), color var(--transition);
+}
+
+.acceso-rapido i {
+    font-size: 1.15rem;
+}
+
+.acceso-rapido:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.acceso-rapido--primary i   { color: var(--primary); }
+.acceso-rapido--success i   { color: var(--success); }
+.acceso-rapido--info i      { color: var(--info); }
+.acceso-rapido--warning i   { color: var(--warning); }
+.acceso-rapido--secondary i { color: var(--secondary); }
+.acceso-rapido--danger i    { color: var(--danger); }
+
+@media (max-width: 575.98px) {
+    .dashboard-hero {
+        padding: 1.25rem;
+    }
+
+    .dashboard-hero-datos {
+        width: 100%;
+        gap: .75rem;
+    }
+
+    .hero-dato {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .hero-dato-valor {
+        font-size: 1.05rem;
+    }
+
+    .grafico-barras {
+        height: 190px;
+        gap: .3rem;
+    }
+
+    .grafico-valor {
+        font-size: .65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grafico-barra,
+    .donut-reserva {
+        animation: none;
+    }
+}
